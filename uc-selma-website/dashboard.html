@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard — UC Selma</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">UC</span> Selma</a>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="staff.html">Staff</a>
+        <a href="#" id="logoutBtn" class="cta">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="dashboard">
+      <h1>Student Dashboard</h1>
+      <p id="welcome">Welcome back!</p>
+
+      <div class="card">
+        <h3>Your Courses</h3>
+        <p>Enroll, view assignments, and track progress.</p>
+      </div>
+
+      <div class="card">
+        <h3>Campus News</h3>
+        <p>No new items in this demo. Replace with dynamic content in a real app.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 UC Selma College • All rights reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    // Protect route
+    const user = localStorage.getItem('loggedInUser');
+    if (!user) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('welcome').textContent = 'Welcome back, ' + user + '!';
+    }
+    document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('loggedInUser');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>
